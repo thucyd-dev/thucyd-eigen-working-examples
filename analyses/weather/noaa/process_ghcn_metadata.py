@@ -74,7 +74,7 @@ import posixpath
 # ----------------------------------------------------------------------------
 # Metadata files
 
-metadata_relpath = "data-links/noaa/raw/"
+metadata_relpath = "data_warehouse/noaa/raw/"
 metadata_filename_prefix = "ghcnd"
 metadata_filename_suffix = "txt"
 metadata_topics = ["stations", "countries", "states", "inventory"]

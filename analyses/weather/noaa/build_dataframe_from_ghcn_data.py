@@ -31,8 +31,8 @@ import subprocess
 # ----------------------------------------------------------------------------
 # Data files
 
-data_relpath = "../../../data-links/noaa/raw/"
-data_savepath = "../../../data-links/noaa/processed/"
+data_relpath = "../../data_warehouse/noaa/raw/"
+data_savepath = "../../data_warehouse/noaa/processed/"
 
 data_years = [2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019]
 colnames = ["id", "date", "elem", "decic", "na1", "na2", "unk", "time_str"]

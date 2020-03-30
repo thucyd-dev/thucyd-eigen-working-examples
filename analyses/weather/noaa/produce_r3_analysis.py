@@ -21,7 +21,7 @@ from analyses.weather.noaa import analyze_ndim_ghcn_data as analyzer
 # ----------------------------------------------------------------------------
 # WRT saving figures
 
-save_figure_flag = True
+save_figure_flag = False
 
 
 def save_figure(fn: str):
