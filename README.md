@@ -20,6 +20,9 @@ This code in this repo is not library code but user code. Therefore, there are n
 
 The user may have to work through environment variables or absolute paths in order to have the code work. However, I expect that once these typical environment issues are settled that the code should work as advertised. 
 
+## JDSA Readers
+
+For my International Journal of Data Science and Analytics readers, navigate to the `analyses/weather/noaa/` dir, read the `README.md` file there, and run the file named `produce_r3_analysis.py` from Python.
 
 ## Buell Lane Press
 
