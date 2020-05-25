@@ -22,7 +22,7 @@ The user may have to work through environment variables or absolute paths in ord
 
 ## JDSA Readers
 
-For my International Journal of Data Science and Analytics readers, navigate to the `analyses/weather/noaa/` dir, read the `README.md` file there, and run the files named `produce_r3_analysis.py` and `process_ols_analysis.py` from Python.
+For my International Journal of Data Science and Analytics readers, navigate to the `analyses/weather/noaa/` dir, read the `README.md` file there, and run the files named `produce_r3_analysis.py` and `produce_ols_analysis.py` from Python.
 
 ## Buell Lane Press
 
