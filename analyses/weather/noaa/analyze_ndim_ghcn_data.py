@@ -98,3 +98,54 @@ def analyze_mndim_timeseries(
 
     # return
     return MNDmtx
+
+
+def analyze_beta_timeseries(
+    PX: pd.DataFrame, Py: pd.DataFrame, index_details: slice, coverage: int
+) -> np.ndarray:
+    """
+    Build an (n, m, 2) matrix where, for any `n`, the (m, 2) matrix
+    contains (beta_uncorrected, beta_oriented).
+
+    n = PX.shape[0]
+    m = PX.shape[1]
+    """
+
+    # setup 3D storage mtx
+    NDlen = int((index_details.stop - index_details.start) / index_details.step)
+    Bdim = PX.shape[1]
+    Bwidth = 2  # uncorrected and oriented beta vectors
+    Bmtx = np.zeros((NDlen, Bdim, Bwidth))
+
+    # setup indexing
+    index_starts = np.arange(
+        index_details.start, index_details.stop, index_details.step
+    )
+
+    # iter across start indices
+    for i, iP in enumerate(index_starts):
+        # PX and Py slices
+        X = PX[iP : iP + coverage]
+        y = Py[iP : iP + coverage]
+
+        # SVD
+        U, E, VT = np.linalg.svd(X, full_matrices=False)
+
+        # orient
+        Vor, Eor, signs, theta_mtx, sort_indices = thucyd.eigen.orient_eigenvectors(
+            VT.T, np.diag(E)
+        )
+
+        # compose F = P x V and For = P x Vor
+        F = X.dot(VT.T)
+        For = X.dot(Vor)  # note Vor is derived from VT.T
+
+        # ols for uncorrected and oriented bases
+        B, res, _, _ = np.linalg.lstsq(F, y, rcond=None)
+        Bor, resor, _, _ = np.linalg.lstsq(For, y, rcond=None)
+
+        # pack
+        Bmtx[i, :] = np.array([B, Bor]).T
+
+    # return
+    return Bmtx

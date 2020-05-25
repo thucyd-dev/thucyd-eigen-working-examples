@@ -62,6 +62,13 @@ ghcn_ids_cross_us = [
     "USC00458773",  # WA -- VANCOUVER 4 NNE
 ]
 
+ghcn_ids_east_coast_plus_bd = [
+    "USC00080228",  # FL
+    "USC00440766",  # VA
+    "USC00170814",  # ME
+    "BDM00078016",  # Bermuda
+]
+
 
 # ----------------------------------------------------------------------------
 # Preprocessed csv read

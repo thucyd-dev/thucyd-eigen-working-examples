@@ -185,6 +185,29 @@ save_figure("corrupted_eigenvectors")
 
 
 # ----------------------------------------------------------------------------
+# Construct and plot corrupted eigenvector signs in time
+
+# time series of eigenvector signs
+evec_signs = analyzer.analyze_ndim_timeseries(
+    P, data_slice, data_coverage, analyzer.f_ndim_extracts["signs"]
+)
+fig_num += 1
+fig, ax = pmgr.subplots(3, 1, num=fig_num, sharex=True, sharey=True)
+
+for i, a in enumerate(ax):
+
+    lf = "{0}-".format(colors[i])
+    mf = "ko"
+
+    a.stem(evec_signs[:, i], linefmt=lf, markerfmt=mf, use_line_collection=True)
+
+ax[0].set_xlim([1000, 1024])
+pmgr.show()
+
+save_figure("corrupted_signs")
+
+
+# ----------------------------------------------------------------------------
 # Construct and plot oriented eigenvectors in R3
 
 # oriented eigenvector scatterplot in S2 `in` R3
@@ -205,5 +228,3 @@ for i in range(3):
 
 
 save_figure("oriented_eigenvectors")
-
-
