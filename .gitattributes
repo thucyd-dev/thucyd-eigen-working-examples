@@ -4,11 +4,8 @@
 *.png binary
 *.jpg binary
 *.jpeg binary
+*.mp4 binary
 *.gif binary
 *.ico binary
 *.gz binary
 *.zip binary
-
-# art 
-*.ai binary 
-*.ase binary  
